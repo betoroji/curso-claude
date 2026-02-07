@@ -1,0 +1,175 @@
+.playlist-container {
+  background: linear-gradient(145deg, #1e1e1e 0%, #151515 100%);
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-height: 500px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.playlist-title {
+  font-size: 16px;
+  color: #ddd;
+  margin: 0;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.playlist-tracks {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow-y: auto;
+  max-height: 300px;
+  padding-right: 8px;
+}
+
+.playlist-tracks::-webkit-scrollbar {
+  width: 6px;
+}
+
+.playlist-tracks::-webkit-scrollbar-track {
+  background: #222;
+  border-radius: 3px;
+}
+
+.playlist-tracks::-webkit-scrollbar-thumb {
+  background: #444;
+  border-radius: 3px;
+}
+
+.playlist-tracks::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+.playlist-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.playlist-item:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.playlist-item.active {
+  background: rgba(196, 30, 58, 0.2);
+}
+
+.playlist-item.active .track-name {
+  color: #ff6b6b;
+}
+
+.track-index {
+  width: 24px;
+  text-align: center;
+  color: #666;
+  font-size: 14px;
+}
+
+.playing-indicator {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2px;
+  height: 16px;
+}
+
+.playing-indicator span {
+  width: 3px;
+  background: #c41e3a;
+  border-radius: 1px;
+  animation: equalizer 0.5s ease-in-out infinite;
+}
+
+.playing-indicator span:nth-child(1) {
+  height: 8px;
+  animation-delay: 0s;
+}
+
+.playing-indicator span:nth-child(2) {
+  height: 12px;
+  animation-delay: 0.15s;
+}
+
+.playing-indicator span:nth-child(3) {
+  height: 6px;
+  animation-delay: 0.3s;
+}
+
+@keyframes equalizer {
+  0%, 100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.5);
+  }
+}
+
+.track-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.track-name {
+  color: #ddd;
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.track-duration {
+  color: #666;
+  font-size: 12px;
+  font-family: monospace;
+}
+
+.track-remove {
+  background: transparent;
+  border: none;
+  color: #555;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: all 0.2s ease;
+}
+
+.playlist-item:hover .track-remove {
+  opacity: 1;
+}
+
+.track-remove:hover {
+  color: #c41e3a;
+  background: rgba(196, 30, 58, 0.1);
+}
+
+.track-remove svg {
+  width: 18px;
+  height: 18px;
+}
+
+.playlist-empty {
+  text-align: center;
+  padding: 40px 20px;
+  color: #555;
+}
+
+.playlist-empty p {
+  margin: 0;
+  font-size: 14px;
+}
